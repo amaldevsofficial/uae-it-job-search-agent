@@ -1,0 +1,19 @@
+# Excel / Office temporary lock files
+~$*.xlsx
+~$*.xls
+~$*.csv
+
+# Local binary spreadsheets
+*.xlsx
+
+# Credentials / secrets / environment files
+.env
+*.json
+!package.json
+credentials*
+token*
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
