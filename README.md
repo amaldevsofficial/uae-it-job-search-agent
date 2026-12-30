@@ -1,10 +1,8 @@
-# UAE IT Job Search & Company Analysis Agents
+# UAE IT Job Search Agent (0–5 Years Experience)
 
-An AI-powered, **ToS-compliant** two-agent career research suite that:
-1. **Job Search Agent (`job_search_agent.md`)** — Discovers, filters, deduplicates, and tracks **IT jobs in the UAE (Dubai, Abu Dhabi, Sharjah, Ajman)** for **0–5 years of experience** across leading regional and global portals.
-2. **Company Analysis Agent (`company_analysis_agent.md` + `.agents/skills/company-analysis/SKILL.md`)** — Researches target employers for **company stability, work environment & culture, salary bands, annual salary hike/appraisal cycles, GCC benefits, and red flags** before you apply or interview.
+An AI-powered, **ToS-compliant** job search agent playbook and structured dataset that discovers, filters, deduplicates, and tracks **IT jobs in the UAE (Dubai, Abu Dhabi, Sharjah, Ajman)** for candidates with **0–5 years of experience** across leading regional and global job portals.
 
-> Built to demonstrate practical **agentic workflow design**: structured requirements gathering, multi-source compliant ingestion, reusable Agent Skills (`SKILL.md`), deduplication, safety/scam filtering, transparent evidence-backed reporting, and spreadsheet automation.
+> Built to demonstrate practical **agentic workflow design**: structured requirements gathering, multi-source compliant ingestion, deduplication, safety/scam filtering, transparent data handling, and spreadsheet automation.
 
 ---
 
@@ -13,9 +11,9 @@ An AI-powered, **ToS-compliant** two-agent career research suite that:
 ```mermaid
 flowchart LR
     A["Multi-Source Discovery<br/>(Indeed UAE, Bayt, Naukrigulf,<br/>Dubizzle, Tanqeeb, Careerjet)"] --> B["Ingestion Layer<br/>(Web Search & Gmail Job Alerts)"]
-    B --> C["Agent 1: Job Search Agent<br/>- Filter: UAE & 0-5 Yrs IT<br/>- Deduplicate across portals<br/>- Scam & fee checks<br/>- Eligibility notes"]
-    C --> D["Structured Output<br/>(CSV Snapshot & Google Sheets)"]
-    D --> E["Agent 2: Company Analysis Agent<br/>(.agents/skills/company-analysis)<br/>- Culture & ratings<br/>- Salary & annual hike %<br/>- Benefits & red flags<br/>- Tailored interview questions"]
+    B --> C["Agent Processing<br/>- Filter: UAE & 0-5 Yrs IT<br/>- Deduplicate across portals<br/>- Scam & fee checks<br/>- Eligibility notes (Emiratization / Visa)"]
+    C --> D["Structured Output<br/>(CSV Snapshot)"]
+    C --> E["Google Sheets Sync<br/>(Live Job Tracker)"]
 ```
 
 ---
@@ -39,31 +37,14 @@ flowchart LR
 
 ```text
 .
-├── README.md                                  # Project overview, architecture & showcase
-├── job_search_agent.md                        # Agent 1: UAE IT job search playbook
-├── company_analysis_agent.md                  # Agent 2: Company research & hike analysis playbook
-├── .agents/
-│   └── skills/
-│       └── company-analysis/
-│           └── SKILL.md                       # Packaged reusable Antigravity Agent Skill
+├── README.md                          # Project overview, architecture & showcase
+├── job_search_agent.md                # Reusable agent playbook & system instructions
 ├── docs/
-│   └── gcc-job-portals-brief.md               # Research brief on GCC/UAE job portals & ToS notes
+│   └── gcc-job-portals-brief.md       # Research brief on GCC/UAE job portals & ToS notes
 ├── data/
-│   └── uae_it_jobs_2026-12-30.csv             # Sample run output (25 deduplicated UAE IT roles)
-└── .gitignore                                 # Ignores lock files, credentials & local artifacts
+│   └── uae_it_jobs_2026-12-30.csv     # Sample run output (25 deduplicated UAE IT roles)
+└── .gitignore                         # Ignores lock files, credentials & local artifacts
 ```
-
----
-
-## Agent 2: Company Analysis Agent & Skill
-
-Defined in [`company_analysis_agent.md`](company_analysis_agent.md) and packaged as a reusable skill in [`.agents/skills/company-analysis/SKILL.md`](.agents/skills/company-analysis/SKILL.md):
-
-- **Company Profile & Stability:** Parent group, headquarters/local offices, size, ownership, recent growth/layoffs.
-- **Work Environment & Culture:** Ratings (Glassdoor, Indeed, AmbitionBox), work mode/hours, pros & cons, management style, and Emiratization context.
-- **Compensation & Annual Salary Hike Details:** Role salary bands, appraisal cycle timing, reported annual hike %, promotion bumps, bonuses, and UAE allowances (housing, transport, flight ticket, medical, gratuity, visa).
-- **Legitimacy & Red Flag Check:** Delayed pay, high turnover, visa/passport/fee violations, toxic culture, hike freezes, unverified domains.
-- **Output Brief:** Standardized markdown report with source citations, data-confidence rating, and 3–5 tailored interview questions covering gaps or risks.
 
 ---
 
@@ -104,6 +85,9 @@ The included dataset [`data/uae_it_jobs_2026-12-30.csv`](data/uae_it_jobs_2026-1
 1. **Import to Google Sheets:** Upload `data/uae_it_jobs_2026-12-30.csv` or connect the Google Sheets CLI/API to append new runs automatically.
 2. **Enable Gmail Alert Ingestion:** Subscribe to daily job alerts on Bayt, GulfTalent, Naukrigulf, LinkedIn, and Indeed, and run the agent playbook to parse, deduplicate, and append new alerts.
 3. **Schedule Recurring Runs:** Run the workflow on a daily/weekly schedule using your preferred agent scheduler or CI workflow.
+
+### Companion Project
+Use **[`company-analysis-agent`](https://github.com/amaldevsofficial/company-analysis-agent)** to research employers from your shortlist (culture, stability, salary bands, annual hikes, and red flags).
 
 ---
 
