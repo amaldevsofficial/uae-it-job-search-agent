@@ -1,90 +1,26 @@
-# Gulf (GCC) Job Websites — Brief for Job Search Agent
-
-Brief overview of the major job portals, aggregators, classifieds, and government platforms serving the Gulf Cooperation Council (**UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain**), along with practical considerations for designing a job-search agent.
-
----
-
-## 1. Major Regional Job Portals (All GCC)
-
-### Bayt.com
-- **URL:** `https://www.bayt.com`
-- **Best for:** Broadest coverage across all industries, nationalities, and experience levels in MENA/GCC.
-- **Key features:** Largest homegrown regional portal; supports English and Arabic CVs; salary reports; native email/app job alerts.
-- **Agent notes:** No open public API or public RSS feeds; enterprise APIs are restricted. Uses aggressive bot mitigation (e.g., Cloudflare challenges, browser fingerprinting) and disallows bulk scraping of search pages in `robots.txt`/ToS.
-
-### GulfTalent
-- **URL:** `https://www.gulftalent.com`
-- **Best for:** Mid-to-senior professionals, executives, engineering, IT, finance, and management roles.
-- **Key features:** Strong recruiter network with multinational corporations and top-tier local firms; detailed search filters; salary indicators and market trends.
-- **Agent notes:** Explicitly prohibits automated scripts and mass data harvesting in ToS. No public API; relies on user-configured email job alerts.
-
-### Naukrigulf
-- **URL:** `https://www.naukrigulf.com`
-- **Best for:** Expats relocating to the GCC (especially South Asian professionals) and high-volume roles in IT, engineering, sales, oil & gas, and construction.
-- **Key features:** Gulf-focused subsidiary of Naukri.com; large volume of technical and operational openings; regional recruiter outreach tools.
-- **Agent notes:** Strict anti-scraping Terms of Service; no public API/RSS. Best monitored via email job alerts or sanctioned feeds.
-
-### foundit Gulf (formerly Monster Gulf)
-- **URL:** `https://www.founditgulf.com`
-- **Best for:** IT, engineering, sales, and corporate support roles across all six GCC countries.
-- **Key features:** Regional branch of foundit; standard profile matching and job alerts.
-
-### Tanqeeb
-- **URL:** `https://www.tanqeeb.com`
-- **Best for:** Broad discovery across smaller local boards and company career pages.
-- **Key features:** Job aggregator/search engine pulling listings across Saudi Arabia, UAE, Qatar, Kuwait, Oman, and Bahrain into a single index.
-- **Agent notes:** Useful reference for seeing which smaller boards and employers are actively hiring across GCC markets.
-
----
-
-## 2. Global Platforms with Heavy GCC Presence
-
-### LinkedIn Jobs
-- **Best for:** White-collar, corporate, tech, and multinational roles — especially in the UAE, Saudi Arabia, and Qatar.
-- **Key features:** Primary sourcing platform for regional recruiters (*LinkedIn Recruiter*); direct company postings and Easy Apply.
-- **Agent notes:** Strict anti-automation policies; avoid automated scraping or unauthorized auto-applying to protect user accounts.
-
-### Indeed (UAE / GCC)
-- **Best for:** Mix of entry-level, hospitality, retail, and corporate positions.
-- **Key features:** Aggregates employer career pages and agency postings; company reviews; salary comparisons; daily job alerts.
-
----
-
-## 3. Local Classifieds & Community Portals
-
-### Dubizzle (UAE & Regional Equivalents)
-- **Best for:** Local, immediate-start roles including admin, retail, hospitality, drivers, and blue-collar positions.
-- **Agent notes:** High volume of SME listings; requires stronger spam/scam filtering than enterprise boards.
-
-### Qatar Living Jobs
-- **URL:** `https://www.qatarliving.com` (Jobs section)
-- **Best for:** Local job listings, corporate openings, and freelance roles in Doha and across Qatar.
-
----
-
-## 4. Official Government & Public-Sector Portals
-
-Many public-sector, semi-government, and nationalization-quota roles are posted exclusively on official portals or directly on corporate career pages.
-
-| Country | Key Portals & Hiring Notes |
-| --- | --- |
-| **UAE** | **Dubai Careers** (Dubai gov & semi-gov entities); **UAE Government Portal** (`https://u.ae`) links to federal (FAHR) and emirate-level portals (Abu Dhabi, Sharjah, Ajman *Kawader*). |
-| **Saudi Arabia** | **Jadarat** (`https://jadarat.sa`) — Unified National Employment Platform managed by MHRSD & HRDF for public and private sectors. Nationalization (*Saudization / Nitaqat*) rules affect eligibility for many roles. |
-| **Qatar** | Semi-government leaders (e.g., QatarEnergy, Hamad Medical Corporation, Qatar Foundation, Qatar Airways) strongly favor direct applications on their own corporate career sites. |
-| **Kuwait, Oman & Bahrain** | Private-sector online listings concentrate on Bayt, GulfTalent, Naukrigulf, and Tanqeeb; government/large banking/aviation firms prefer direct portals. |
-
----
-
-## 5. Design Considerations for the Job Search Agent
-
-1. **Prefer compliant ingestion channels:**
-   - Because Bayt, GulfTalent, and Naukrigulf block automated scraping and lack public APIs/RSS, the most reliable and low-risk ingestion pattern is **parsing native email job alerts** sent to a dedicated inbox (Gmail/IMAP).
-   - Complement alerts with **direct monitoring of target companies' official career pages / ATS feeds** (which are often structured and public).
-2. **Deduplication:**
-   - GCC listings frequently appear simultaneously on Bayt, Indeed, Tanqeeb, and the employer's site. Deduplicate on normalized `(company, title, location, posted_date)` or fuzzy-matched job descriptions.
-3. **Eligibility & localization filtering:**
-   - Track nationality/nationalization restrictions (*Emiratization*, *Saudization / Nitaqat*), Arabic language requirements, visa/relocation status (in-country vs. overseas), and license/certification requirements.
-4. **Scam detection:**
-   - Flag any listing or recruiter message that asks for visa, recruitment, or processing fees, or uses unverified email domains that don't match the employer. Legitimate GCC employers never charge candidates recruitment fees.
-5. **ATS & keyword alignment:**
-   - GCC employers screen heavily with keyword-based ATS filters; store extracted required skills/keywords per role so the agent can rank fit and suggest tailored CV updates.
+Job Title,Company,Category,Area / Location,Experience,Salary (AED/month),Source Portal,Job Description & Responsibilities,Key Skills / Details,Notes / Eligibility,Date Checked,Portal URL
+"IT Support Engineer","Confidential (Dubizzle Listing)","IT Support / Helpdesk","Business Bay, Dubai","0-1 years","AED 4,000 - 5,999 (listed)","Dubizzle","Entry-level IT support role handling end-user troubleshooting, hardware/software setup, and day-to-day technical assistance.","Windows OS, hardware/software troubleshooting, end-user support","Immediate local listing; verify employer domain and ensure zero recruitment fees.","2026-12-30","https://dubai.dubizzle.com/jobs/information-technology/"
+"Pre-sales Network Engineer","Al Theqa Electronics Trading LLC","Networking / Pre-sales","Dubai","1-2 years","AED 4,000 - 5,999 + Commission (listed)","Dubizzle","Pre-sales technical support and solution guidance for networking electronics products.","Networking basics, pre-sales technical support, client communication","Commission component listed alongside base salary.","2026-12-30","https://dubai.dubizzle.com/jobs/information-technology/"
+"IT Support & Network Engineer","Confidential (Dubizzle Listing)","IT Support / Networking","Deira, Dubai","1-2 years","AED 2,000 - 3,999 (listed)","Dubizzle","Server & client OS configuration, Active Directory, domain setup, Hyper-V/VMware basics, and hardware/software troubleshooting.","Windows Server, Active Directory, Domain, Hyper-V/VMware, LAN/hardware","Entry-level salary band; verify employer legitimacy before interview.","2026-12-30","https://dubai.dubizzle.com/jobs/information-technology/"
+"Junior Azure System Administrator","Avanza Solutions","Cloud / SysAdmin","Dubai","0-5 years (Junior)","Not listed (est. AED 5,000 - 9,500 market range)","Indeed UAE","Cloud monitoring, log analysis, and L1/L2 incident support via ticketing systems for Azure environments.","Microsoft Azure, cloud monitoring, log analysis, L1/L2 ticketing","Estimated range based on UAE Junior SysAdmin market benchmark; confirm in JD.","2026-12-30","https://ae.indeed.com"
+"IT System Administrator","Liveware Technologies LLC","SysAdmin / Infrastructure","Dubai","2-5 years (Mid)","Not listed (est. AED 5,000 - 9,500 market range)","Indeed UAE","Client infrastructure troubleshooting, networking support, and IT project delivery.","Windows/Linux servers, networking, client infrastructure troubleshooting","Confirm exact experience requirement on live posting.","2026-12-30","https://ae.indeed.com"
+"IT System and Network Administrator","Integral Connection / Network Overdrive","SysAdmin / Networking","Dubai","2-5 years (Mid)","Not listed (est. AED 5,500 - 10,000 market range)","Indeed UAE","Manage system backups, disaster recovery procedures, and system/network security operations.","Backups, DR, network & system security, LAN/WAN","Confirm exact years of experience on live posting.","2026-12-30","https://ae.indeed.com"
+"IT Operations & Support Engineer / Technician","The Emirates Group","IT Support / Operations","Dubai","0-5 years (check level)","Not listed (varies by grade)","Indeed UAE","Application support, incident resolution, and minimizing system downtime across aviation/corporate IT operations.","Application support, incident management, ITSM, uptime/SLA","Major enterprise employer; check direct careers portal for exact grade.","2026-12-30","https://ae.indeed.com"
+"IT Support Engineer","Jibba Jabba","IT Support / Helpdesk","Dubai","1-3 years","Not listed (est. AED 3,500 - 6,000 market range)","Indeed UAE","Handle support tickets, client phone queries, and on-site technical visits.","Ticketing, remote/phone support, on-site desktop troubleshooting","Verify live posting status on Indeed UAE.","2026-12-30","https://ae.indeed.com"
+"IT Support Specialist","Genius HRTech","IT Support / Helpdesk","Dubai","1-4 years","Not listed (est. AED 4,000 - 6,500 market range)","Indeed UAE","Ticket triage, prioritization, and resolution using ITSM platforms such as ServiceNow or Zendesk.","ServiceNow, Zendesk, ticket triage, desktop support","Check exact shift/contract terms on posting.","2026-12-30","https://ae.indeed.com"
+"IT Officer / System Administrator","Mohammed Rasool Khoory & Sons Co LLC","SysAdmin / Networking","Abu Dhabi","2-5 years","Not listed (est. AED 5,500 - 9,500 market range)","Indeed UAE","Windows/Linux Server administration, Active Directory, Group Policy, DNS, DHCP, and network cybersecurity.","Windows/Linux Server, AD, GPO, DNS, DHCP, network security","Abu Dhabi enterprise role; verify exact requirements.","2026-12-30","https://ae.indeed.com"
+"IT Support Engineer","NMC Healthcare","IT Support / Helpdesk","Abu Dhabi","1-4 years","Not listed (est. AED 4,000 - 6,500 market range)","Indeed UAE","Routine system health checks, patching, preventive maintenance, and end-user helpdesk support.","Patching, preventive maintenance, helpdesk, Windows OS","Healthcare sector; on-site Abu Dhabi.","2026-12-30","https://ae.indeed.com"
+"L1/L2 IT Support Engineer","Al Mira Real Estate","IT Support / Helpdesk","Abu Dhabi","1-3 years","Not listed (est. AED 3,500 - 6,000 market range)","Indeed UAE","Remote and on-site technical support for employees, hardware troubleshooting, and request tracking.","L1/L2 support, remote assistance, request tracking, M365","Real estate corporate office, Abu Dhabi.","2026-12-30","https://ae.indeed.com"
+"IT Support Officer","YOSH","IT Support / Helpdesk","Abu Dhabi","0-3 years","Not listed (est. AED 3,500 - 5,500 market range)","Indeed UAE","Day-to-day desktop and infrastructure support, assisting with new technology rollouts.","Desktop support, IT infrastructure basics, rollout assistance","Verify posting status on Indeed UAE.","2026-12-30","https://ae.indeed.com"
+"IT Technician","Verily Information Technology","IT Support / Helpdesk","Abu Dhabi","0-2 years","Not listed (est. AED 3,000 - 5,000 market range)","Indeed UAE","First point of contact for troubleshooting computer systems, peripherals, and network functionality.","Hardware diagnostics, basic networking, end-user support","Good fit for entry-level candidates.","2026-12-30","https://ae.indeed.com"
+"IT End User Support / Desktop Support Engineer","VAM Systems / Raqmiyat LLC","IT Support / Helpdesk","Dubai & Abu Dhabi","1-5 years","Not listed (est. AED 4,000 - 7,500 market range)","Bayt","Manage Windows OS, Microsoft 365, endpoint management, and physical/remote laptop & hardware troubleshooting.","Windows OS, Microsoft 365, endpoint management, desktop support","Check Bayt posting for UAE National/Emiratization preference if applicable.","2026-12-30","https://www.bayt.com/en/uae/jobs/"
+"IT Field Support Engineer (L2)","Halian / Burhani","IT Support / Field","Dubai","2-5 years","Not listed (est. AED 5,000 - 8,500 market range)","Bayt","Deliver on-site and remote technical assistance, OS support, and SLA-driven escalation ticket resolution.","L2 support, OS troubleshooting, ITSM/SLAs, field visits","Managed services / staffing agency posting.","2026-12-30","https://www.bayt.com/en/uae/jobs/"
+"IT Technical Support / Specialist","Yousef Redha / Ajman University","IT Support / Helpdesk","Dubai & Ajman","1-4 years","Not listed (est. AED 4,000 - 7,000 market range)","Bayt","Multi-location system maintenance, software/hardware troubleshooting, and enforcing IT security compliance.","Multi-site support, hardware/software, security compliance","Covers Dubai and neighboring Ajman area.","2026-12-30","https://www.bayt.com/en/uae/jobs/"
+"Data Analyst | Corporate Services","Al Futtaim Group","Data / Analytics","Dubai / UAE","1-5 years (check grade)","Not listed","Bayt / Tanqeeb","Transform customer and corporate data metrics into actionable insights to drive business optimization.","SQL, Excel/BI reporting, data analysis, stakeholder dashboards","Major UAE conglomerate; also cross-listed on Tanqeeb.","2026-12-30","https://www.bayt.com/en/uae/jobs/"
+"IT Support Executive / Engineer","GGC LLC / Jumbo Electronic","IT Support / Helpdesk","Dubai, Abu Dhabi & Sharjah","1-5 years","Not listed (est. AED 3,500 - 6,500 market range)","Naukrigulf","General IT support executive role handling end-user issues, hardware, and office network maintenance.","Desktop support, Windows, M365, basic LAN/Wi-Fi","Multiple UAE emirates listed; filter by 0-5 yrs on Naukrigulf.","2026-12-30","https://www.naukrigulf.com"
+"Infrastructure / Service Desk Support","Dicetek LLC","IT Support / Cloud","Dubai & Abu Dhabi","1-5 years","Not listed","Naukrigulf","Infrastructure and service desk operations supporting enterprise clients across Dubai and Abu Dhabi.","Service desk, ticketing, Windows Server, ITIL basics","IT staffing provider; often hires contract-to-perm.","2026-12-30","https://www.naukrigulf.com"
+"DevOps / SRE Engineer","Sundus Management / Dicetek / Innopalm","Cloud / DevOps","Abu Dhabi & Dubai","2-5+ years","Not listed","Naukrigulf / Bayt","Manage CI/CD pipelines, containerization (Docker/Kubernetes), Azure/AWS environments, and delivery automation.","Azure/AWS, Docker, Kubernetes, CI/CD, GitHub Actions, Terraform","Some listings lean 3-5+ yrs; confirm seniority on live posting.","2026-12-30","https://www.naukrigulf.com"
+"SOC Analyst (L2)","Confidential (Long-term Contract)","Cybersecurity / SOC","Abu Dhabi","3+ years","Not listed (market benchmark higher; L2 roles up to ~AED 20,000)","Careerjet UAE","On-site long-term contract handling Tier 2 security incident triage, investigation, and response.","SIEM, incident response, EDR, threat triage, NESA/ISO 27001","Confirm contract duration and exact salary bracket.","2026-12-30","https://www.careerjet.ae"
+"Cybersecurity Engineer (M365 & Identity Security)","Confidential","Cybersecurity","Dubai","2-5+ years","Not listed","Careerjet UAE","Implement and maintain enterprise security controls across Microsoft 365, Microsoft Entra ID, and Exchange Online.","Microsoft 365 Security, Entra ID (Azure AD), Exchange Online","Strong fit for hybrid SysAdmin + Security profiles.","2026-12-30","https://www.careerjet.ae"
+"Platform Engineer / SRE (Azure & Kubernetes)","Segula Technologies","Cloud / DevOps","Dubai","2-5+ years","Not listed","Careerjet UAE","Cloud platform and site reliability engineering for rail/tech infrastructure projects using Azure and Kubernetes.","Azure, Kubernetes, SRE, CI/CD, monitoring","Verify exact experience requirement on posting.","2026-12-30","https://www.careerjet.ae"
+"Data Analyst (Sharjah / Abu Dhabi)","Confidential","Data / Analytics","Sharjah & Abu Dhabi","1-4 years","Not listed","Tanqeeb","Process corporate datasets, build reporting dashboards, and support business intelligence initiatives.","Data analysis, SQL, BI tools, Excel, reporting","Cross-listed aggregator; check source company link on Tanqeeb.","2026-12-30","https://tanqeeb.com/"
